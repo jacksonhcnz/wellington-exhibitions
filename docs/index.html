@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellington Exhibitions Guide</title>
+<meta name="description" content="Art exhibitions on now in Te Whanganui-a-Tara Wellington, filterable by venue type, area and closing date. Updated daily.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide, calm and exact, like a printed gallery-walk sheet
+   IDEA the folded exhibition guide galleries leave by the door: a deep harbour-blue cover, white listing pages, hanging dates
+   PICTURE closing-soon timeline across the cover: each show a bar running to its closing day, today marked
+   COLOUR harbour blue #0e2a47 cover, white pages, ink #121417, signal vermilion #ff5a36 for closing soon, one colour dot per venue type
+   TYPE Archivo condensed 800 for titles and dates, Archivo 400 for text
+   LAYOUT cover band: title + figures, timeline full width below; then filters; then the list with large hanging close dates. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#121417,#eef1f4);--mute:light-dark(#5b6470,#9aa5b1);--line:light-dark(#e3e6ea,#262b31);--card:light-dark(#f5f7f9,#161a1f);--cover:#0e2a47;--coverInk:#ffffff;--coverMute:#a9c0d6;--hot:#ff5a36;--hotInk:light-dark(#c2300f,#ff8a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.cover{background:var(--cover);color:var(--coverInk)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+h1{font-stretch:75%;font-weight:800;font-size:clamp(34px,5.4vw,56px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--coverMute);margin:10px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px}
+.fig b{display:block;font-stretch:75%;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--coverMute);white-space:nowrap}
+.fig.hot b{color:var(--hot)}
+.tl{margin-top:clamp(22px,3vw,36px);border-top:1px solid #2c4a6b;padding-top:14px}
+.tlh{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--coverMute);margin-bottom:8px;flex-wrap:wrap}
+.axis{position:relative;height:18px;margin-left:var(--lab);font-size:12px;color:var(--coverMute)}
+.axis i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.axis i:first-child{transform:none}.axis i:last-child{transform:translateX(-100%)}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;gap:0;height:26px}
+.row .l{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px;color:#dfe9f3;text-decoration:none}
+.row .l:hover{text-decoration:underline}
+.track{position:relative;height:100%;border-left:1px solid #2c4a6b}
+.bar{position:absolute;top:7px;height:12px;border-radius:2px;background:#5f86ad}
+.bar.hot{background:var(--hot)}
+.bar em{position:absolute;left:calc(100% + 6px);top:-3px;font-style:normal;font-size:12px;color:var(--coverMute);white-space:nowrap}
+.tl{--lab:min(38%,300px)}
+.filters{border-bottom:1px solid var(--line);padding-block:18px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow+.frow{margin-top:12px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-wrap:wrap}
+.seg button{appearance:none;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;min-height:40px;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cover);color:#fff}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px 12px}
+input[type=search]{flex:1 1 220px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+.reset{appearance:none;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:9.5em minmax(0,1fr) minmax(0,15em);gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.when b{display:block;font-stretch:75%;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.01em}
+.when span{font-size:13px;color:var(--mute)}
+.when .hot{color:var(--hotInk);font-weight:600}
+.what h2{font-size:20px;line-height:1.25;margin:0;font-weight:700}
+.what h2 a{text-decoration:none}
+.what h2 a:hover{text-decoration:underline}
+.what p{margin:4px 0 0;color:var(--mute)}
+.what .note{font-size:14px;color:var(--ink);margin-top:6px}
+.where{font-size:14px}
+.where strong{display:block;font-weight:600}
+.where .tag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--mute)}
+.src{display:inline-block;margin-top:6px;font-size:13px;color:var(--mute)}
+.empty{padding:48px 0;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0 0 8px;max-width:75ch}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.item{grid-template-columns:7.5em minmax(0,1fr)}.where{grid-column:2}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{--lab:42%}.item{grid-template-columns:minmax(0,1fr);gap:4px}.where{grid-column:1}.when b{font-size:22px;display:inline;margin-right:8px}.count{margin-left:0;width:100%}.bar em{display:none}.axis i:nth-child(even){display:none}.types-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.types-scroll .chip{flex:none}}
+@media(prefers-reduced-motion:no-preference){.bar{transition:width .4s ease,left .4s ease}}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>What's on in Wellington galleries</h1>
+    <p class="sub">Exhibitions across Te Whanganui-a-Tara, from public galleries and museums to dealer galleries, artist-run spaces and maker stores. Every listing links to its source.</p>
+   </div>
+   <div class="figs" id="figs" aria-live="polite"></div>
+  </div>
+  <div class="tl" id="tl"><div class="tlh"><span>Loading listings…</span></div></div>
+ </div>
+</header>
+
+<section class="band filters" aria-label="Filters">
+ <div class="wrap">
+  <div class="frow types-scroll" id="types" role="group" aria-label="Venue type"></div>
+  <div class="frow">
+   <div class="seg" id="status" role="group" aria-label="Status"></div>
+   <select id="area" aria-label="Area"></select>
+   <select id="sort" aria-label="Sort">
+    <option value="end">Closing soonest</option>
+    <option value="start">Newest openings</option>
+    <option value="venue">Venue A to Z</option>
+    <option value="title">Title A to Z</option>
+   </select>
+  </div>
+  <div class="frow">
+   <input type="search" id="q" placeholder="Search artist, show or venue" aria-label="Search">
+   <button class="reset" id="reset" type="button">Clear filters</button>
+   <span class="count" id="count"></span>
+  </div>
+ </div>
+</section>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap"><ul class="list" id="list"></ul></div>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p id="stamp"></p>
+  <p>Dates come from each venue's own site and can change. Check opening hours before you go: many galleries close Mondays, and several close over summer.</p>
+  <p>Missing a show or venue? <a href="https://github.com/jacksonhcnz/wellington-exhibitions/issues/new">Open an issue on GitHub</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const TYPE_COLOURS = {
+ "Public gallery":"#1f6fd1","Museum":"#7b4fd6","University gallery":"#0f9d8a","Dealer gallery":"#e0912a",
+ "Artist-run & non-profit":"#d6409f","Community & arts centre":"#5c9e2e","Photography gallery":"#4a5568",
+ "Auction house gallery":"#a0522d","Gift shop & maker store":"#e8b400","Café & pop-up":"#c2300f"
+};
+const STATUSES = [["all","All"],["now","On now"],["closing","Closing this week"],["soon","Opening soon"],["ongoing","Ongoing"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const nzToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland"}).format(new Date());
+const dayNum = s => { const [y,m,d] = s.split("-").map(Number); return Date.UTC(y,m-1,d)/864e5; };
+const TODAY = dayNum(nzToday);
+const fmt = (s, label) => { if (label) return label; if (!s) return ""; const [y,m,d] = s.split("-").map(Number); return d + " " + MONTHS[m-1] + (y !== +nzToday.slice(0,4) ? " " + y : ""); };
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+
+let DATA = null, VENUES = {};
+const state = load();
+function load(){ try { return Object.assign({types:[],status:"all",area:"",sort:"end",q:""}, JSON.parse(localStorage.getItem("wex-filters")||"{}")); } catch(e){ return {types:[],status:"all",area:"",sort:"end",q:""}; } }
+function save(){ try { localStorage.setItem("wex-filters", JSON.stringify(state)); } catch(e){} }
+
+function statusOf(e){
+ const s = e.start ? dayNum(e.start) : null, en = e.end ? dayNum(e.end) : null;
+ if (e.long_term && !e.end) return "ongoing";
+ if (s !== null && s > TODAY) return "soon";
+ if (en !== null && en - TODAY <= 7) return "closing";
+ if (e.long_term) return "ongoing";
+ return "now";
+}
+function whenBlock(e, st){
+ const en = e.end ? dayNum(e.end) : null, s = e.start ? dayNum(e.start) : null;
+ if (st === "soon") { const d = s - TODAY; return `<b>Opens ${esc(fmt(e.start))}</b><span>in ${plural(d,"day")}${e.end ? " · until " + esc(fmt(e.end, e.end_label)) : ""}</span>`; }
+ if (st === "ongoing" && !e.end) return `<b>Ongoing</b><span>${e.start ? "since " + esc(fmt(e.start, e.start_label)) : "no closing date"}</span>`;
+ if (en !== null) {
+  const d = en - TODAY;
+  const left = d === 0 ? "Last day today" : d === 1 ? "Closes tomorrow" : (e.end_label ? "Closes " + esc(e.end_label) : plural(d,"day") + " left");
+  return `<b>${esc(fmt(e.end, e.end_label))}</b><span class="${st === "closing" ? "hot" : ""}">${left}</span>${e.start ? `<span><br>from ${esc(fmt(e.start, e.start_label))}</span>` : ""}`;
+ }
+ return `<b>On now</b><span>${e.start ? "from " + esc(fmt(e.start)) + ", " : ""}closing date not published</span>`;
+}
+
+function visible(){
+ return DATA.exhibitions.filter(e => VENUES[e.venue] && !(e.end && dayNum(e.end) < TODAY));
+}
+function matches(e){
+ const v = VENUES[e.venue], st = statusOf(e);
+ if (state.types.length && !state.types.includes(v.type)) return false;
+ if (state.area && v.area !== state.area) return false;
+ if (state.status !== "all") {
+  if (state.status === "now" && !(st === "now" || st === "closing")) return false;
+  if (state.status !== "now" && st !== state.status) return false;
+ }
+ if (state.q) { const hay = (e.title + " " + (e.artists||"") + " " + v.name + " " + v.area).toLowerCase(); if (!hay.includes(state.q.toLowerCase())) return false; }
+ return true;
+}
+function sorter(a, b){
+ const va = VENUES[a.venue], vb = VENUES[b.venue];
+ if (state.sort === "venue") return va.name.localeCompare(vb.name) || a.title.localeCompare(b.title);
+ if (state.sort === "title") return a.title.localeCompare(b.title);
+ if (state.sort === "start") return (b.start||"0000").localeCompare(a.start||"0000") || a.title.localeCompare(b.title);
+ const ka = a.long_term && !a.end ? "9999z" : (a.end || "9999"), kb = b.long_term && !b.end ? "9999z" : (b.end || "9999");
+ return ka.localeCompare(kb) || va.name.localeCompare(vb.name);
+}
+
+function renderControls(all){
+ const counts = {}; all.forEach(e => { const t = VENUES[e.venue].type; counts[t] = (counts[t]||0) + 1; });
+ const types = Object.keys(TYPE_COLOURS).filter(t => counts[t]);
+ $("types").innerHTML = types.map(t => `<button type="button" class="chip" data-type="${esc(t)}" aria-pressed="${state.types.includes(t)}" style="--c:${TYPE_COLOURS[t]}"><span class="dot"></span>${esc(t)} <small>${counts[t]}</small></button>`).join("");
+ $("status").innerHTML = STATUSES.map(([k,l]) => `<button type="button" data-status="${k}" aria-pressed="${state.status===k}">${l}</button>`).join("");
+ const areas = [...new Set(all.map(e => VENUES[e.venue].area))].sort();
+ $("area").innerHTML = `<option value="">All areas</option>` + areas.map(a => `<option ${state.area===a?"selected":""}>${esc(a)}</option>`).join("");
+ $("sort").value = state.sort; $("q").value = state.q;
+}
+
+function renderFigs(all){
+ const st = all.map(statusOf);
+ const n = k => st.filter(s => s === k).length;
+ const figs = [["On now", n("now") + n("closing")],["Closing this week", n("closing"), "hot"],["Opening soon", n("soon")],["Venues", new Set(all.map(e => e.venue)).size]];
+ $("figs").innerHTML = figs.map(([l,v,c]) => `<div class="fig ${c||""}"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+function renderTimeline(all){
+ const SPAN = 42;
+ const rows = all.filter(e => e.end && statusOf(e) !== "soon" && dayNum(e.end) - TODAY <= SPAN).sort(sorter).slice(0, 10);
+ const ticks = [0,7,14,21,28,35,42].map(d => { const t = new Date((TODAY + d) * 864e5); return `<i style="left:${d/SPAN*100}%">${d === 0 ? "Today" : t.getUTCDate() + " " + MONTHS[t.getUTCMonth()]}</i>`; }).join("");
+ const head = `<div class="tlh"><span>Closing in the next six weeks</span><span>${rows.length ? plural(rows.length, "show") : ""}</span></div>`;
+ if (!rows.length) { $("tl").innerHTML = head + `<p class="sub">Nothing closes in the next six weeks.</p>`; return; }
+ $("tl").innerHTML = head + `<div class="axis">${ticks}</div>` + rows.map(e => {
+  const v = VENUES[e.venue], d = Math.max(0, dayNum(e.end) - TODAY), w = Math.max(1.2, d / SPAN * 100);
+  const hot = d <= 7;
+  return `<div class="row"><a class="l" href="#${esc(e.id)}" title="${esc(e.title)}, ${esc(v.name)}">${esc(e.title)} · ${esc(v.name)}</a><div class="track"><div class="bar ${hot?"hot":""}" style="left:0;width:${w}%"><em>${d === 0 ? "today" : esc(fmt(e.end))}</em></div></div></div>`;
+ }).join("");
+}
+
+function renderList(all){
+ const rows = all.filter(matches).sort(sorter);
+ $("count").textContent = `Showing ${rows.length} of ${plural(all.length, "listing")}`;
+ if (!rows.length) { $("list").innerHTML = `<li class="empty">No exhibitions match these filters. <button class="reset" type="button" data-reset>Clear filters</button></li>`; return; }
+ $("list").innerHTML = rows.map(e => {
+  const v = VENUES[e.venue], st = statusOf(e);
+  return `<li class="item" id="${esc(e.id)}">
+   <div class="when">${whenBlock(e, st)}</div>
+   <div class="what"><h2><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h2>${e.artists ? `<p>${esc(e.artists)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}</div>
+   <div class="where"><strong><a href="${esc(v.url)}" rel="noopener">${esc(v.name)}</a></strong>${esc(v.address)}, ${esc(v.area)}<br><span class="tag" style="--c:${TYPE_COLOURS[v.type]||"#888"}"><span class="dot"></span>${esc(v.type)}</span><br><a class="src" href="${esc(e.url)}" rel="noopener">Source: ${esc(new URL(e.url).hostname.replace(/^www\./,""))}</a></div>
+  </li>`;
+ }).join("");
+}
+
+function render(){ const all = visible(); renderControls(all); renderFigs(all); renderTimeline(all); renderList(all); save(); }
+function renderFiltered(){ const all = visible(); renderList(all); save(); $("types").querySelectorAll("[data-type]").forEach(b => b.setAttribute("aria-pressed", state.types.includes(b.dataset.type))); $("status").querySelectorAll("[data-status]").forEach(b => b.setAttribute("aria-pressed", state.status === b.dataset.status)); }
+function clear(){ Object.assign(state, {types:[],status:"all",area:"",q:""}); $("area").value = ""; $("q").value = ""; renderFiltered(); }
+
+$("types").addEventListener("click", ev => { const b = ev.target.closest("[data-type]"); if (!b) return; const t = b.dataset.type; state.types = state.types.includes(t) ? state.types.filter(x => x !== t) : [...state.types, t]; renderFiltered(); });
+$("status").addEventListener("click", ev => { const b = ev.target.closest("[data-status]"); if (!b) return; state.status = b.dataset.status; renderFiltered(); });
+$("area").addEventListener("change", ev => { state.area = ev.target.value; renderFiltered(); });
+$("sort").addEventListener("change", ev => { state.sort = ev.target.value; renderFiltered(); });
+$("q").addEventListener("input", ev => { state.q = ev.target.value.trim(); renderFiltered(); });
+$("reset").addEventListener("click", clear);
+$("list").addEventListener("click", ev => { if (ev.target.closest("[data-reset]")) clear(); });
+
+fetch("data.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+ DATA = d; d.venues.forEach(v => VENUES[v.id] = v);
+ const g = new Date(d.generated);
+ const when = new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}).format(g);
+ $("stamp").textContent = `Last updated ${when} (Wellington time). ` + (d.auto ? "Venue pages are re-read every morning and closed shows drop off automatically." : "Closed shows drop off every morning; listings were gathered by hand on 5 December 2026 and venue pages are not re-read automatically yet.");
+ render();
+}).catch(err => {
+ $("tl").innerHTML = `<div class="tlh"><span>Couldn't load the listings (${esc(err.message)}). Try reloading the page.</span></div>`;
+});
+}
+</script>
+</body>
+</html>
