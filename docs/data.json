@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-05T19:40+13:00",
- "today": "2026-12-05",
+ "generated": "2026-12-06T11:45+13:00",
+ "today": "2026-12-06",
  "auto": false,
  "model": null,
  "checks": {},
@@ -435,23 +435,6 @@
     "Painting"
    ],
    "image_for": "https://dowse.org.nz/exhibitions-and-events/exhibitions/2026/kushana-bush-pobblebonk",
-   "image_checked": "2026-12-05"
-  },
-  {
-   "id": "enjoy--call-in-your-muses",
-   "venue": "enjoy",
-   "title": "Call in your muses",
-   "artists": "Benjamin Ord, curated by Tendai Mutambu",
-   "start": "2026-11-07",
-   "end": "2026-12-05",
-   "url": "https://enjoy.org.nz/call-in-our-muses",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Video & digital"
-   ],
-   "image": "https://enjoy.org.nz/media/cache/c0/85/c0854059c3a5a08a1d7676b2d4ad96f0.jpg",
-   "image_for": "https://enjoy.org.nz/call-in-our-muses",
    "image_checked": "2026-12-05"
   },
   {
