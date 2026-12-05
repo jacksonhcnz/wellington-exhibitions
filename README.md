@@ -23,6 +23,6 @@ python scripts/update.py --only bowen page
 ## Editing data
 
 - `data/venues.json`: venues with `type`, `area`, `address` and the `exhibitions_url` the updater reads (`null` to skip).
-- `data/exhibitions.json`: the running list. Add `"pinned": true` to a hand-entered show to stop the updater replacing it; `"long_term": true` marks ongoing displays (collections, maker stores).
+- `data/exhibitions.json`: the running list. Each show has `mediums` from a fixed list (see `MEDIUMS` in `scripts/update.py`); the updater fills these in from venue pages. Add `"pinned": true` to a hand-entered show to stop the updater replacing it; `"long_term": true` marks ongoing displays (collections, maker stores).
 
 The first set of listings was gathered by hand from venue websites on 5 December 2026.

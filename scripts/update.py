@@ -37,6 +37,10 @@ MODEL = os.environ.get("CLAUDE_MODEL") or "claude-opus-5-5"
 STALE_DAYS = 45
 MAX_CHARS = 80_000
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MEDIUMS = [
+    "Painting", "Drawing", "Photography", "Printmaking", "Sculpture", "Ceramics",
+    "Textiles", "Jewellery & objects", "Carving", "Video & digital", "Installation", "Mixed media",
+]
 
 
 def slug(s: str) -> str:
@@ -96,6 +100,7 @@ RULES = """Rules:
 - Dates are ISO YYYY-MM-DD. Work out a missing year from today's date and the page. If only a month is known for the close, use the month's last day and set end_label like "Feb 2027". Use null when a date is not on the page.
 - artists: names as written, comma-separated; or a short description for group or collection shows.
 - url: the absolute link to the exhibition's own page when the page gives one, else null.
+- mediums: the art forms shown, chosen only from this list: {mediums}. Pick every one that clearly applies (works on paper count as Drawing; moving image, sound and games as Video & digital; whakairo as Carving). Use Mixed media for group or survey shows of many kinds. Leave the list empty when the page does not say.
 - note: one short sentence only for practical facts on the page (summer closure, opening hours, offsite location); else null.
 - If no exhibitions qualify, return an empty list."""
 
@@ -111,6 +116,7 @@ def extract(client, venue: dict, text: str, today: date) -> list[dict]:
         end_label: str | None
         url: str | None
         note: str | None
+        mediums: list[str]
 
     class Listing(BaseModel):
         exhibitions: list[Show]
@@ -118,7 +124,7 @@ def extract(client, venue: dict, text: str, today: date) -> list[dict]:
     prompt = (
         f"Venue: {venue['name']} ({venue['type']}, {venue['address']})\n"
         f"Page: {venue['exhibitions_url']}\n"
-        f"Today in Wellington: {today.isoformat()}\n\n{RULES}\n\n"
+        f"Today in Wellington: {today.isoformat()}\n\n{RULES.format(mediums=', '.join(MEDIUMS))}\n\n"
         f"<page>\n{text}\n</page>"
     )
     resp = client.messages.parse(
@@ -143,7 +149,8 @@ def extract(client, venue: dict, text: str, today: date) -> list[dict]:
             if not d["url"].startswith("http"):
                 d["url"] = None
         d["url"] = d["url"] or venue["exhibitions_url"]
-        d = {k: v for k, v in d.items() if v not in (None, "")}
+        d["mediums"] = [m for m in MEDIUMS if m in set(d.get("mediums") or [])]
+        d = {k: v for k, v in d.items() if v not in (None, "") or k == "mediums"}
         if d.get("title"):
             shows.append(d)
     return shows
@@ -166,6 +173,7 @@ def merge(state: list[dict], venue_id: str, shows: list[dict], today: date) -> l
             "artists": "",
             **{k: v for k, v in prev.items() if k in ("note", "start_label", "end_label")},
             **s,
+            "mediums": s.get("mediums") or prev.get("mediums") or [],
             "source": "auto",
             "last_seen": today.isoformat(),
         }
@@ -244,6 +252,7 @@ def main() -> int:
         "auto": fetch,
         "model": MODEL if fetch else None,
         "checks": {**previous, **report},
+        "mediums": MEDIUMS,
         "venues": venues,
         "exhibitions": state,
     }, ensure_ascii=False, indent=1) + "\n")

@@ -50,6 +50,11 @@ h1{font-stretch:75%;font-weight:800;font-size:clamp(34px,5.4vw,56px);line-height
 .chip{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .chip:hover{border-color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flab{font-size:13px;color:var(--mute);margin-right:4px;flex:none}
+.chip.m{border-radius:8px}
+.chip.m[aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:#fff}
+.meds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.meds span{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--mute)}
 .chip small{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-wrap:wrap}
@@ -99,6 +104,7 @@ footer p{margin:0 0 8px;max-width:75ch}
 <section class="band filters" aria-label="Filters">
  <div class="wrap">
   <div class="frow types-scroll" id="types" role="group" aria-label="Venue type"></div>
+  <div class="frow types-scroll" id="mediums" role="group" aria-label="Medium"><span class="flab">Medium</span></div>
   <div class="frow">
    <div class="seg" id="status" role="group" aria-label="Status"></div>
    <select id="area" aria-label="Area"></select>
@@ -110,7 +116,7 @@ footer p{margin:0 0 8px;max-width:75ch}
    </select>
   </div>
   <div class="frow">
-   <input type="search" id="q" placeholder="Search artist, show or venue" aria-label="Search">
+   <input type="search" id="q" placeholder="Search artist, show, venue or medium" aria-label="Search">
    <button class="reset" id="reset" type="button">Clear filters</button>
    <span class="count" id="count"></span>
   </div>
@@ -136,6 +142,9 @@ const TYPE_COLOURS = {
  "Artist-run & non-profit":"#d6409f","Community & arts centre":"#5c9e2e","Photography gallery":"#4a5568",
  "Auction house gallery":"#a0522d","Gift shop & maker store":"#e8b400","Café & pop-up":"#c2300f"
 };
+const MEDIUMS = ["Painting","Drawing","Photography","Printmaking","Sculpture","Ceramics","Textiles","Jewellery & objects","Carving","Video & digital","Installation","Mixed media"];
+const NOMED = "Not specified";
+const medsOf = e => (e.mediums && e.mediums.length) ? e.mediums : [NOMED];
 const STATUSES = [["all","All"],["now","On now"],["closing","Closing this week"],["soon","Opening soon"],["ongoing","Ongoing"]];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -148,7 +157,7 @@ const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 
 let DATA = null, VENUES = {};
 const state = load();
-function load(){ try { return Object.assign({types:[],status:"all",area:"",sort:"end",q:""}, JSON.parse(localStorage.getItem("wex-filters")||"{}")); } catch(e){ return {types:[],status:"all",area:"",sort:"end",q:""}; } }
+function load(){ try { return Object.assign({types:[],mediums:[],status:"all",area:"",sort:"end",q:""}, JSON.parse(localStorage.getItem("wex-filters")||"{}")); } catch(e){ return {types:[],mediums:[],status:"all",area:"",sort:"end",q:""}; } }
 function save(){ try { localStorage.setItem("wex-filters", JSON.stringify(state)); } catch(e){} }
 
 function statusOf(e){
@@ -178,11 +187,12 @@ function matches(e){
  const v = VENUES[e.venue], st = statusOf(e);
  if (state.types.length && !state.types.includes(v.type)) return false;
  if (state.area && v.area !== state.area) return false;
+ if (state.mediums.length && !medsOf(e).some(m => state.mediums.includes(m))) return false;
  if (state.status !== "all") {
   if (state.status === "now" && !(st === "now" || st === "closing")) return false;
   if (state.status !== "now" && st !== state.status) return false;
  }
- if (state.q) { const hay = (e.title + " " + (e.artists||"") + " " + v.name + " " + v.area).toLowerCase(); if (!hay.includes(state.q.toLowerCase())) return false; }
+ if (state.q) { const hay = (e.title + " " + (e.artists||"") + " " + (e.mediums||[]).join(" ") + " " + v.name + " " + v.area).toLowerCase(); if (!hay.includes(state.q.toLowerCase())) return false; }
  return true;
 }
 function sorter(a, b){
@@ -198,6 +208,9 @@ function renderControls(all){
  const counts = {}; all.forEach(e => { const t = VENUES[e.venue].type; counts[t] = (counts[t]||0) + 1; });
  const types = Object.keys(TYPE_COLOURS).filter(t => counts[t]);
  $("types").innerHTML = types.map(t => `<button type="button" class="chip" data-type="${esc(t)}" aria-pressed="${state.types.includes(t)}" style="--c:${TYPE_COLOURS[t]}"><span class="dot"></span>${esc(t)} <small>${counts[t]}</small></button>`).join("");
+ const mc = {}; all.forEach(e => medsOf(e).forEach(m => mc[m] = (mc[m]||0) + 1));
+ const meds = [...(DATA.mediums || MEDIUMS), NOMED].filter(m => mc[m]);
+ $("mediums").innerHTML = `<span class="flab">Medium</span>` + meds.map(m => `<button type="button" class="chip m" data-medium="${esc(m)}" aria-pressed="${state.mediums.includes(m)}">${esc(m)} <small>${mc[m]}</small></button>`).join("");
  $("status").innerHTML = STATUSES.map(([k,l]) => `<button type="button" data-status="${k}" aria-pressed="${state.status===k}">${l}</button>`).join("");
  const areas = [...new Set(all.map(e => VENUES[e.venue].area))].sort();
  $("area").innerHTML = `<option value="">All areas</option>` + areas.map(a => `<option ${state.area===a?"selected":""}>${esc(a)}</option>`).join("");
@@ -232,17 +245,18 @@ function renderList(all){
   const v = VENUES[e.venue], st = statusOf(e);
   return `<li class="item" id="${esc(e.id)}">
    <div class="when">${whenBlock(e, st)}</div>
-   <div class="what"><h2><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h2>${e.artists ? `<p>${esc(e.artists)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}</div>
+   <div class="what"><h2><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h2>${e.artists ? `<p>${esc(e.artists)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}${e.mediums && e.mediums.length ? `<div class="meds">${e.mediums.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}</div>
    <div class="where"><strong><a href="${esc(v.url)}" rel="noopener">${esc(v.name)}</a></strong>${esc(v.address)}, ${esc(v.area)}<br><span class="tag" style="--c:${TYPE_COLOURS[v.type]||"#888"}"><span class="dot"></span>${esc(v.type)}</span><br><a class="src" href="${esc(e.url)}" rel="noopener">Source: ${esc(new URL(e.url).hostname.replace(/^www\./,""))}</a></div>
   </li>`;
  }).join("");
 }
 
 function render(){ const all = visible(); renderControls(all); renderFigs(all); renderTimeline(all); renderList(all); save(); }
-function renderFiltered(){ const all = visible(); renderList(all); save(); $("types").querySelectorAll("[data-type]").forEach(b => b.setAttribute("aria-pressed", state.types.includes(b.dataset.type))); $("status").querySelectorAll("[data-status]").forEach(b => b.setAttribute("aria-pressed", state.status === b.dataset.status)); }
-function clear(){ Object.assign(state, {types:[],status:"all",area:"",q:""}); $("area").value = ""; $("q").value = ""; renderFiltered(); }
+function renderFiltered(){ const all = visible(); renderList(all); save(); $("types").querySelectorAll("[data-type]").forEach(b => b.setAttribute("aria-pressed", state.types.includes(b.dataset.type))); $("mediums").querySelectorAll("[data-medium]").forEach(b => b.setAttribute("aria-pressed", state.mediums.includes(b.dataset.medium))); $("status").querySelectorAll("[data-status]").forEach(b => b.setAttribute("aria-pressed", state.status === b.dataset.status)); }
+function clear(){ Object.assign(state, {types:[],mediums:[],status:"all",area:"",q:""}); $("area").value = ""; $("q").value = ""; renderFiltered(); }
 
 $("types").addEventListener("click", ev => { const b = ev.target.closest("[data-type]"); if (!b) return; const t = b.dataset.type; state.types = state.types.includes(t) ? state.types.filter(x => x !== t) : [...state.types, t]; renderFiltered(); });
+$("mediums").addEventListener("click", ev => { const b = ev.target.closest("[data-medium]"); if (!b) return; const m = b.dataset.medium; state.mediums = state.mediums.includes(m) ? state.mediums.filter(x => x !== m) : [...state.mediums, m]; renderFiltered(); });
 $("status").addEventListener("click", ev => { const b = ev.target.closest("[data-status]"); if (!b) return; state.status = b.dataset.status; renderFiltered(); });
 $("area").addEventListener("change", ev => { state.area = ev.target.value; renderFiltered(); });
 $("sort").addEventListener("change", ev => { state.sort = ev.target.value; renderFiltered(); });

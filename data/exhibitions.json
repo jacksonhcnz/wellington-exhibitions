@@ -9,7 +9,12 @@
   "url": "https://www.adamartgallery.nz/exhibitions/current/ha-ha-ha",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "note": "Gallery closed for summer 21 Dec 2026 to 1 Feb 2027."
+  "note": "Gallery closed for summer 21 Dec 2026 to 1 Feb 2027.",
+  "mediums": [
+   "Video & digital",
+   "Installation",
+   "Sculpture"
+  ]
  },
  {
   "id": "black-coffee--933",
@@ -21,7 +26,12 @@
   "url": "https://www.blackcoffeenewtown.com/exhibitions/933-by-cat-park-and-orphic-agate2026",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "note": "Café wall show posted 5 Nov 2026; run dates not published."
+  "note": "Café wall show posted 5 Nov 2026; run dates not published.",
+  "mediums": [
+   "Photography",
+   "Textiles",
+   "Sculpture"
+  ]
  },
  {
   "id": "bowen--news-from-the-intertropical-convergence-zone",
@@ -32,7 +42,11 @@
   "end": "2026-12-19",
   "url": "https://bowengalleries.nz/gregory-obrien-news-from-the-intertropical-convergence-zone/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting",
+   "Printmaking"
+  ]
  },
  {
   "id": "bowen--shelter",
@@ -43,7 +57,10 @@
   "end": "2026-12-19",
   "url": "https://bowengalleries.nz/shelter-nicholas-burry/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting"
+  ]
  },
  {
   "id": "city-gallery--cornelia-parker",
@@ -54,7 +71,13 @@
   "end": "2027-03-07",
   "url": "https://citygallery.org.nz/exhibition/cornelia-parker/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Installation",
+   "Sculpture",
+   "Photography",
+   "Drawing"
+  ]
  },
  {
   "id": "city-gallery--the-craft-his-hers",
@@ -65,7 +88,10 @@
   "end": "2027-03-14",
   "url": "https://citygallery.org.nz/exhibition/matt-tini-the-craft-his-hers/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Photography"
+  ]
  },
  {
   "id": "city-gallery--unsettling-nairn-street",
@@ -77,7 +103,11 @@
   "url": "https://citygallery.org.nz/exhibition/unsettling-nairn-street/",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "note": "Offsite project around Nairn Street, Mount Cook."
+  "note": "Offsite project around Nairn Street, Mount Cook.",
+  "mediums": [
+   "Installation",
+   "Mixed media"
+  ]
  },
  {
   "id": "dowse--where-u-from",
@@ -89,7 +119,10 @@
   "url": "https://dowse.org.nz/exhibitions-and-events/exhibitions/current",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "end_label": "Feb 2027"
+  "end_label": "Feb 2027",
+  "mediums": [
+   "Textiles"
+  ]
  },
  {
   "id": "dowse--pobblebonk",
@@ -100,7 +133,10 @@
   "end": "2027-03-28",
   "url": "https://dowse.org.nz/exhibitions-and-events/exhibitions/2026/kushana-bush-pobblebonk",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting"
+  ]
  },
  {
   "id": "enjoy--call-in-your-muses",
@@ -111,7 +147,10 @@
   "end": "2026-12-05",
   "url": "https://enjoy.org.nz/call-in-our-muses",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Video & digital"
+  ]
  },
  {
   "id": "enjoy--unseen-unheard-unarchived",
@@ -122,7 +161,10 @@
   "end": "2026-12-19",
   "url": "https://enjoy.org.nz/unseen-unheard-unarchived",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Video & digital"
+  ]
  },
  {
   "id": "expressions--four-on-the-floor-taking-a-line-for-a-walk",
@@ -133,7 +175,10 @@
   "end": "2027-03-14",
   "url": "https://www.expressions.org.nz/exhibitions/current-exhibitions/four-on-the-floor-taking-a-line-for-a-walk",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Mixed media"
+  ]
  },
  {
   "id": "hamish-mckay--the-other-other-yesterday",
@@ -145,7 +190,10 @@
   "url": "https://hamishmckay.co.nz/exhibitions/robin-neate-the-other-other-yesterday",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "note": "Latest show on the gallery's site; dates not published."
+  "note": "Latest show on the gallery's site; dates not published.",
+  "mediums": [
+   "Painting"
+  ]
  },
  {
   "id": "inverlochy--2026-ias-annual-exhibition",
@@ -157,7 +205,10 @@
   "url": "https://www.inverlochy.org.nz/Exhibitions/Current-Archive/2026-ias-annual-exhibition-1",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "note": "Open daily 10am to 2pm."
+  "note": "Open daily 10am to 2pm.",
+  "mediums": [
+   "Mixed media"
+  ]
  },
  {
   "id": "james-blackie--quicksilver",
@@ -169,7 +220,10 @@
   "url": "https://www.jamesblackie.com/exhibitions/28-andrew-beck-quicksilver/",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "note": "Listed as the current exhibition; closing date not published."
+  "note": "Listed as the current exhibition; closing date not published.",
+  "mediums": [
+   "Photography"
+  ]
  },
  {
   "id": "jhana-millers--all-at-once",
@@ -180,7 +234,10 @@
   "end": "2026-12-19",
   "url": "https://jhanamillers.com/exhibitions/all-at-once-jaime-jenkins-with-seraphine-pick/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting"
+  ]
  },
  {
   "id": "kura--m-ori-and-new-zealand-art-design-and-gifts",
@@ -193,7 +250,12 @@
   "source": "manual",
   "last_seen": "2026-12-05",
   "long_term": true,
-  "note": "Shop and gallery with a changing hang; check for featured artists."
+  "note": "Shop and gallery with a changing hang; check for featured artists.",
+  "mediums": [
+   "Carving",
+   "Jewellery & objects",
+   "Painting"
+  ]
  },
  {
   "id": "mcleavey--time-chime",
@@ -204,7 +266,10 @@
   "end": "2026-12-13",
   "url": "https://mcleaveygallery.com/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting"
+  ]
  },
  {
   "id": "mcleavey--recent-works-on-paper",
@@ -215,7 +280,11 @@
   "end": "2026-12-23",
   "url": "https://mcleaveygallery.com/upcoming-exhibitions/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Drawing",
+   "Painting"
+  ]
  },
  {
   "id": "nzpg--terry-stringer-lois-white-a-portrait",
@@ -226,7 +295,11 @@
   "end": "2026-12-06",
   "url": "https://www.nzportraitgallery.org.nz/exhibitions/2026/terry-stringer",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Sculpture",
+   "Painting"
+  ]
  },
  {
   "id": "nzpg--tail-of-the-comet",
@@ -237,7 +310,10 @@
   "end": "2027-02-07",
   "url": "https://www.nzportraitgallery.org.nz/exhibitions/2026/10/19/philiptrusttum",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting"
+  ]
  },
  {
   "id": "nzpg--etching-identity-100-years-of-women-in-print",
@@ -248,7 +324,10 @@
   "end": "2027-03-07",
   "url": "https://www.nzportraitgallery.org.nz/exhibitions/2026/12/11/etching-identity-100-years-of-women-in-print",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Printmaking"
+  ]
  },
  {
   "id": "page--sub-specie-aeternitatis",
@@ -259,7 +338,11 @@
   "end": "2026-12-12",
   "url": "https://www.pagegalleries.co.nz/exhibitions/227-gavin-chai-sub-specie-aeternitatis/overview/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting",
+   "Ceramics"
+  ]
  },
  {
   "id": "pataka--h-itautu-uga-to-go-between-rotuma-contemporary",
@@ -270,7 +353,10 @@
   "end": "2027-02-28",
   "url": "https://pataka.org.nz/whats-on/exhibitions/haitautuuga/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Mixed media"
+  ]
  },
  {
   "id": "photospace--66",
@@ -282,7 +368,10 @@
   "url": "https://www.photoforum-nz.org/blog/heinz-sobiecki-66-plus-photospace-2026",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "end_label": "Jan 2027"
+  "end_label": "Jan 2027",
+  "mediums": [
+   "Photography"
+  ]
  },
  {
   "id": "takina-store--t-kina-artist-store",
@@ -294,7 +383,12 @@
   "url": "https://www.takina.co.nz/visit/artist-store",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "long_term": true
+  "long_term": true,
+  "mediums": [
+   "Ceramics",
+   "Textiles",
+   "Printmaking"
+  ]
  },
  {
   "id": "te-papa--slow-burn-women-and-photography",
@@ -306,7 +400,10 @@
   "url": "https://www.tepapa.govt.nz/visit/exhibition/slow-burn-women-and-photography",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "start_label": "Feb 2026"
+  "start_label": "Feb 2026",
+  "mediums": [
+   "Photography"
+  ]
  },
  {
   "id": "te-papa--tatau-tatau-m-ori-women-s-welfare-league",
@@ -317,7 +414,10 @@
   "end": "2027-03-12",
   "url": "https://www.tepapa.govt.nz/visit/exhibitions/tatau-tatau-maori-womens-welfare-league",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Mixed media"
+  ]
  },
  {
   "id": "te-papa--game-worlds-whakaaturanga-pureiapo",
@@ -328,7 +428,10 @@
   "end": "2027-04-26",
   "url": "https://www.tepapa.govt.nz/visit/exhibitions/game-worlds",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Video & digital"
+  ]
  },
  {
   "id": "te-papa--he-toi-whakairo-the-art-of-m-ori-carving",
@@ -341,7 +444,11 @@
   "source": "manual",
   "last_seen": "2026-12-05",
   "end_label": "Aug 2031",
-  "long_term": true
+  "long_term": true,
+  "mediums": [
+   "Carving",
+   "Sculpture"
+  ]
  },
  {
   "id": "te-papa--toi-art",
@@ -353,7 +460,13 @@
   "url": "https://www.tepapa.govt.nz/visit/exhibitions/toi-art",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "long_term": true
+  "long_term": true,
+  "mediums": [
+   "Painting",
+   "Photography",
+   "Sculpture",
+   "Mixed media"
+  ]
  },
  {
   "id": "the-vault--artist-and-artisan-design-store",
@@ -365,7 +478,10 @@
   "url": "https://www.thevaultnz.com/",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "long_term": true
+  "long_term": true,
+  "mediums": [
+   "Jewellery & objects"
+  ]
  },
  {
   "id": "thistle--after-hours-gordon-harris-staff-exhibition",
@@ -376,7 +492,10 @@
   "end": "2026-12-06",
   "url": "https://www.thistlehall.org.nz/staff-gordon-harris-wellington/after-hours-gordon-harris-staff-exhibition",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Mixed media"
+  ]
  },
  {
   "id": "toi-aro--photography-showing",
@@ -388,7 +507,10 @@
   "url": "https://www.toiaro.nz/whats-on/exhibition-draft-ltyys",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "note": "One evening only, 3:30 to 7:30pm."
+  "note": "One evening only, 3:30 to 7:30pm.",
+  "mediums": [
+   "Photography"
+  ]
  },
  {
   "id": "toi-aro--pipe-dreams-aspirations-for-the-streams-of-te-whan",
@@ -399,7 +521,11 @@
   "end": "2027-01-17",
   "url": "https://www.toiaro.nz/whats-on/pipedreams",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Video & digital",
+   "Installation"
+  ]
  },
  {
   "id": "toi-mahara--the-expatriates",
@@ -410,7 +536,11 @@
   "end": "2027-01-24",
   "url": "https://toimahara.nz/exhibitions/the-expatriates/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting",
+   "Drawing"
+  ]
  },
  {
   "id": "toi-mahara--he-aho-whakapapa-between-presence-and-absence",
@@ -421,7 +551,11 @@
   "end": "2027-02-07",
   "url": "https://toimahara.nz/exhibitions/he-aho-whakapapa-between-presence-and-absence/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Photography",
+   "Mixed media"
+  ]
  },
  {
   "id": "toi-mahara--a-brush-with-life",
@@ -432,7 +566,10 @@
   "end": "2027-02-28",
   "url": "https://toimahara.nz/exhibitions/a-brush-with-life/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Painting"
+  ]
  },
  {
   "id": "toi-mahara--toi-mahara-young-artists-exhibition",
@@ -443,7 +580,10 @@
   "end": "2027-02-28",
   "url": "https://toimahara.nz/exhibitions/toi-mahara-young-artists-exhibition-2026/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Mixed media"
+  ]
  },
  {
   "id": "toi-mahara--echoes-of-place",
@@ -454,7 +594,8 @@
   "end": "2027-03-21",
   "url": "https://toimahara.nz/exhibitions/echoes-of-place/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": []
  },
  {
   "id": "webbs--victories",
@@ -465,7 +606,10 @@
   "end": "2027-03-31",
   "url": "https://www.photoforum-nz.org/blog/yuki-kihara-victories-webbs-wellington",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Photography"
+  ]
  },
  {
   "id": "welly-collective--local-makers-market-store",
@@ -477,7 +621,11 @@
   "url": "https://www.wellycollective.co.nz/",
   "source": "manual",
   "last_seen": "2026-12-05",
-  "long_term": true
+  "long_term": true,
+  "mediums": [
+   "Jewellery & objects",
+   "Printmaking"
+  ]
  },
  {
   "id": "wgtn-museum--arohanui-carmen-xx",
@@ -488,7 +636,11 @@
   "end": "2027-02-18",
   "url": "https://www.museumswellington.org.nz/arohanui-carmen-xx/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Textiles",
+   "Mixed media"
+  ]
  },
  {
   "id": "william-austin--repulsion",
@@ -499,6 +651,11 @@
   "end": "2026-12-19",
   "url": "https://williamaustin.gallery/exhibitions/marc-koorey-repulsion/",
   "source": "manual",
-  "last_seen": "2026-12-05"
+  "last_seen": "2026-12-05",
+  "mediums": [
+   "Mixed media",
+   "Sculpture",
+   "Installation"
+  ]
  }
 ]
