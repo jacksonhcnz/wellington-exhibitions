@@ -5,16 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wellington Exhibitions Guide</title>
 <meta name="description" content="Art exhibitions on now in Te Whanganui-a-Tara Wellington, filterable by venue type, area and closing date. Updated daily.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What's on in Wellington galleries">
+<meta property="og:description" content="Art exhibitions on now in Te Whanganui-a-Tara Wellington, filterable by venue type, medium, area and closing date. Updated daily.">
+<meta property="og:url" content="https://jacksonhcnz.github.io/wellington-exhibitions/">
+<meta property="og:image" content="https://jacksonhcnz.github.io/wellington-exhibitions/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday guide, calm and exact, like a printed gallery-walk sheet
-   IDEA the folded exhibition guide galleries leave by the door: a deep harbour-blue cover, white listing pages, hanging dates
-   PICTURE closing-soon timeline across the cover: each show a bar running to its closing day, today marked
+   IDEA the listings page of a printed gallery guide: white page, hanging dates
+   PICTURE the listings themselves, each with the show's own image
    COLOUR harbour blue #0e2a47 cover, white pages, ink #121417, signal vermilion #ff5a36 for closing soon, one colour dot per venue type
    TYPE Archivo condensed 800 for titles and dates, Archivo 400 for text
-   LAYOUT cover band: title + figures, timeline full width below; then filters; then the list with large hanging close dates. Phone: stacked */
+   LAYOUT one quiet title line with the updated date; filters; the list with hanging close dates and thumbnails. Phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#121417,#eef1f4);--mute:light-dark(#5b6470,#9aa5b1);--line:light-dark(#e3e6ea,#262b31);--card:light-dark(#f5f7f9,#161a1f);--cover:#0e2a47;--coverInk:#ffffff;--coverMute:#a9c0d6;--hot:#ff5a36;--hotInk:light-dark(#c2300f,#ff8a6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -23,27 +31,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-app
 a{color:inherit}
 .band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.cover{background:var(--cover);color:var(--coverInk)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
-h1{font-stretch:75%;font-weight:800;font-size:clamp(34px,5.4vw,56px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.sub{color:var(--coverMute);margin:10px 0 0;max-width:60ch}
-.figs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px}
-.fig b{display:block;font-stretch:75%;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1;font-variant-numeric:tabular-nums}
-.fig span{font-size:13px;color:var(--coverMute);white-space:nowrap}
-.fig.hot b{color:var(--hot)}
-.tl{margin-top:clamp(22px,3vw,36px);border-top:1px solid #2c4a6b;padding-top:14px}
-.tlh{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--coverMute);margin-bottom:8px;flex-wrap:wrap}
-.axis{position:relative;height:18px;margin-left:var(--lab);font-size:12px;color:var(--coverMute)}
-.axis i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
-.axis i:first-child{transform:none}.axis i:last-child{transform:translateX(-100%)}
-.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;gap:0;height:26px}
-.row .l{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px;color:#dfe9f3;text-decoration:none}
-.row .l:hover{text-decoration:underline}
-.track{position:relative;height:100%;border-left:1px solid #2c4a6b}
-.bar{position:absolute;top:7px;height:12px;border-radius:2px;background:#5f86ad}
-.bar.hot{background:var(--hot)}
-.bar em{position:absolute;left:calc(100% + 6px);top:-3px;font-style:normal;font-size:12px;color:var(--coverMute);white-space:nowrap}
-.tl{--lab:min(38%,300px)}
+.head{padding-block:clamp(18px,3vw,32px) 0}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.upd{font-size:14px;color:var(--mute);white-space:nowrap}
+h1{font-stretch:75%;font-weight:800;font-size:clamp(28px,4vw,36px);line-height:1.05;letter-spacing:-.01em;margin:0}
 .filters{border-bottom:1px solid var(--line);padding-block:18px}
 .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .frow+.frow{margin-top:12px}
@@ -66,7 +57,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .count{font-size:14px;color:var(--mute);margin-left:auto}
 .reset{appearance:none;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
 .list{list-style:none;margin:0;padding:0}
-.item{display:grid;grid-template-columns:9.5em minmax(0,1fr) minmax(0,15em);gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:9.5em 168px minmax(0,1fr) minmax(0,15em);grid-template-areas:"when thumb what where";gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.when{grid-area:when}.what{grid-area:what}.where{grid-area:where}
+.thumb{grid-area:thumb;display:block;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,var(--card));position:relative;align-self:start}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;font-stretch:75%;font-weight:800;font-size:30px;line-height:1;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.thumb img+.ph{display:none}
 .when b{display:block;font-stretch:75%;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.01em}
 .when span{font-size:13px;color:var(--mute)}
 .when .hot{color:var(--hotInk);font-weight:600}
@@ -82,22 +78,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .empty{padding:48px 0;color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer p{margin:0 0 8px;max-width:75ch}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.item{grid-template-columns:7.5em minmax(0,1fr)}.where{grid-column:2}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{--lab:42%}.item{grid-template-columns:minmax(0,1fr);gap:4px}.where{grid-column:1}.when b{font-size:22px;display:inline;margin-right:8px}.count{margin-left:0;width:100%}.bar em{display:none}.axis i:nth-child(even){display:none}.types-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.types-scroll .chip{flex:none}}
-@media(prefers-reduced-motion:no-preference){.bar{transition:width .4s ease,left .4s ease}}
+@media(max-width:860px){.item{grid-template-columns:7.5em 120px minmax(0,1fr);grid-template-areas:"when thumb what" "when thumb where"}}
+@media(max-width:600px){.item{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"when when" "thumb what" "thumb where";gap:4px 14px}.thumb .ph{font-size:22px;padding:8px}.what h2{font-size:18px}.when b{font-size:22px;display:inline;margin-right:8px}.count{margin-left:0;width:100%}.types-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.types-scroll .chip{flex:none}}
 </style>
 </head>
 <body>
-<header class="cover band">
- <div class="wrap">
-  <div class="top">
-   <div>
-    <h1>What's on in Wellington galleries</h1>
-    <p class="sub">Exhibitions across Te Whanganui-a-Tara, from public galleries and museums to dealer galleries, artist-run spaces and maker stores. Every listing links to its source.</p>
-   </div>
-   <div class="figs" id="figs" aria-live="polite"></div>
-  </div>
-  <div class="tl" id="tl"><div class="tlh"><span>Loading listings…</span></div></div>
+<header class="band head">
+ <div class="wrap hrow">
+  <h1>Wellington exhibitions</h1>
+  <span class="upd" id="upd"></span>
  </div>
 </header>
 
@@ -153,6 +142,7 @@ const nzToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland"}).f
 const dayNum = s => { const [y,m,d] = s.split("-").map(Number); return Date.UTC(y,m-1,d)/864e5; };
 const TODAY = dayNum(nzToday);
 const fmt = (s, label) => { if (label) return label; if (!s) return ""; const [y,m,d] = s.split("-").map(Number); return d + " " + MONTHS[m-1] + (y !== +nzToday.slice(0,4) ? " " + y : ""); };
+const initials = n => n.replace(/[()]/g, "").split(/\s+/).filter(w => /^[A-ZĀĒĪŌŪ]/.test(w) && !["The","Te"].includes(w)).slice(0, 2).map(w => w[0]).join("") || n[0];
 const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 
 let DATA = null, VENUES = {};
@@ -217,25 +207,7 @@ function renderControls(all){
  $("sort").value = state.sort; $("q").value = state.q;
 }
 
-function renderFigs(all){
- const st = all.map(statusOf);
- const n = k => st.filter(s => s === k).length;
- const figs = [["On now", n("now") + n("closing")],["Closing this week", n("closing"), "hot"],["Opening soon", n("soon")],["Venues", new Set(all.map(e => e.venue)).size]];
- $("figs").innerHTML = figs.map(([l,v,c]) => `<div class="fig ${c||""}"><b>${v}</b><span>${l}</span></div>`).join("");
-}
 
-function renderTimeline(all){
- const SPAN = 42;
- const rows = all.filter(e => e.end && statusOf(e) !== "soon" && dayNum(e.end) - TODAY <= SPAN).sort(sorter).slice(0, 10);
- const ticks = [0,7,14,21,28,35,42].map(d => { const t = new Date((TODAY + d) * 864e5); return `<i style="left:${d/SPAN*100}%">${d === 0 ? "Today" : t.getUTCDate() + " " + MONTHS[t.getUTCMonth()]}</i>`; }).join("");
- const head = `<div class="tlh"><span>Closing in the next six weeks</span><span>${rows.length ? plural(rows.length, "show") : ""}</span></div>`;
- if (!rows.length) { $("tl").innerHTML = head + `<p class="sub">Nothing closes in the next six weeks.</p>`; return; }
- $("tl").innerHTML = head + `<div class="axis">${ticks}</div>` + rows.map(e => {
-  const v = VENUES[e.venue], d = Math.max(0, dayNum(e.end) - TODAY), w = Math.max(1.2, d / SPAN * 100);
-  const hot = d <= 7;
-  return `<div class="row"><a class="l" href="#${esc(e.id)}" title="${esc(e.title)}, ${esc(v.name)}">${esc(e.title)} · ${esc(v.name)}</a><div class="track"><div class="bar ${hot?"hot":""}" style="left:0;width:${w}%"><em>${d === 0 ? "today" : esc(fmt(e.end))}</em></div></div></div>`;
- }).join("");
-}
 
 function renderList(all){
  const rows = all.filter(matches).sort(sorter);
@@ -245,13 +217,14 @@ function renderList(all){
   const v = VENUES[e.venue], st = statusOf(e);
   return `<li class="item" id="${esc(e.id)}">
    <div class="when">${whenBlock(e, st)}</div>
+   <a class="thumb" href="${esc(e.url)}" rel="noopener" tabindex="-1" aria-hidden="true" style="--c:${TYPE_COLOURS[v.type]||"#888"}">${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}<span class="ph">${esc(initials(v.name))}</span></a>
    <div class="what"><h2><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h2>${e.artists ? `<p>${esc(e.artists)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}${e.mediums && e.mediums.length ? `<div class="meds">${e.mediums.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}</div>
    <div class="where"><strong><a href="${esc(v.url)}" rel="noopener">${esc(v.name)}</a></strong>${esc(v.address)}, ${esc(v.area)}<br><span class="tag" style="--c:${TYPE_COLOURS[v.type]||"#888"}"><span class="dot"></span>${esc(v.type)}</span><br><a class="src" href="${esc(e.url)}" rel="noopener">Source: ${esc(new URL(e.url).hostname.replace(/^www\./,""))}</a></div>
   </li>`;
  }).join("");
 }
 
-function render(){ const all = visible(); renderControls(all); renderFigs(all); renderTimeline(all); renderList(all); save(); }
+function render(){ const all = visible(); renderControls(all); renderList(all); save(); }
 function renderFiltered(){ const all = visible(); renderList(all); save(); $("types").querySelectorAll("[data-type]").forEach(b => b.setAttribute("aria-pressed", state.types.includes(b.dataset.type))); $("mediums").querySelectorAll("[data-medium]").forEach(b => b.setAttribute("aria-pressed", state.mediums.includes(b.dataset.medium))); $("status").querySelectorAll("[data-status]").forEach(b => b.setAttribute("aria-pressed", state.status === b.dataset.status)); }
 function clear(){ Object.assign(state, {types:[],mediums:[],status:"all",area:"",q:""}); $("area").value = ""; $("q").value = ""; renderFiltered(); }
 
@@ -262,6 +235,7 @@ $("area").addEventListener("change", ev => { state.area = ev.target.value; rende
 $("sort").addEventListener("change", ev => { state.sort = ev.target.value; renderFiltered(); });
 $("q").addEventListener("input", ev => { state.q = ev.target.value.trim(); renderFiltered(); });
 $("reset").addEventListener("click", clear);
+$("list").addEventListener("error", ev => { const t = ev.target; if (t.tagName === "IMG") t.remove(); }, true);
 $("list").addEventListener("click", ev => { if (ev.target.closest("[data-reset]")) clear(); });
 
 fetch("data.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
@@ -269,9 +243,10 @@ fetch("data.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error(r.
  const g = new Date(d.generated);
  const when = new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}).format(g);
  $("stamp").textContent = `Last updated ${when} (Wellington time). ` + (d.auto ? "Venue pages are re-read every morning and closed shows drop off automatically." : "Closed shows drop off every morning; listings were gathered by hand on 5 December 2026 and venue pages are not re-read automatically yet.");
+ $("upd").textContent = "Updated " + new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",day:"numeric",month:"short"}).format(g);
  render();
 }).catch(err => {
- $("tl").innerHTML = `<div class="tlh"><span>Couldn't load the listings (${esc(err.message)}). Try reloading the page.</span></div>`;
+ $("list").innerHTML = `<li class="empty">Couldn't load the listings (${esc(err.message)}). Try reloading the page.</li>`;
 });
 }
 </script>

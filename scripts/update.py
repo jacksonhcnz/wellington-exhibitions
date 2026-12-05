@@ -156,6 +156,71 @@ def extract(client, venue: dict, text: str, today: date) -> list[dict]:
     return shows
 
 
+# ---------------------------------------------------------------- images
+
+IMAGE_DAYS = 14
+SKIP_IMG = re.compile(r"(logo|icon|favicon|sprite|placeholder|avatar|badge|\.svg)(\b|_|-|\.|$)", re.I)
+
+
+def find_image(url: str) -> str | None:
+    """Return the page's share image (og:image etc.), else its first sizeable picture."""
+    import requests
+    from bs4 import BeautifulSoup
+
+    r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (compatible; wellington-exhibitions-guide/1.0)"})
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+    found = []
+    for attrs in ({"property": "og:image:secure_url"}, {"property": "og:image"}, {"name": "og:image"},
+                  {"name": "twitter:image"}, {"property": "twitter:image"}, {"name": "twitter:image:src"}):
+        tag = soup.find("meta", attrs=attrs)
+        if tag and tag.get("content"):
+            found.append(tag["content"])
+    link = soup.find("link", rel="image_src")
+    if link and link.get("href"):
+        found.append(link["href"])
+    scope = soup.find("main") or soup.find("article") or soup.body or soup
+    for img in scope.find_all("img"):
+        src = img.get("data-src") or img.get("src") or ""
+        if not src and img.get("srcset"):
+            src = img["srcset"].split(",")[0].split()[0]
+        w = img.get("width") or ""
+        if src and not src.startswith("data:") and not (w.isdigit() and int(w) < 200):
+            found.append(src)
+    for cand in found:
+        full = urljoin(r.url, cand.strip())
+        if full.startswith("http") and not SKIP_IMG.search(full.split("?")[0]):
+            return full
+    return None
+
+
+def fill_images(state: list[dict], today: date) -> int:
+    cache: dict[str, str | None] = {}
+    added = 0
+    for e in state:
+        url = e.get("url")
+        if not url:
+            continue
+        checked = parse_day(e.get("image_checked"))
+        if e.get("image_for") == url and checked and (today - checked).days < IMAGE_DAYS:
+            continue
+        if url not in cache:
+            try:
+                cache[url] = find_image(url)
+            except Exception as exc:
+                print(f"  image lookup failed for {url}: {exc}")
+                cache[url] = e.get("image") if e.get("image_for") == url else None
+        img = cache[url]
+        if img:
+            added += e.get("image") != img
+            e["image"] = img
+        else:
+            e.pop("image", None)
+        e["image_for"] = url
+        e["image_checked"] = today.isoformat()
+    return added
+
+
 # ---------------------------------------------------------------- merging
 
 def merge(state: list[dict], venue_id: str, shows: list[dict], today: date) -> list[dict]:
@@ -171,7 +236,7 @@ def merge(state: list[dict], venue_id: str, shows: list[dict], today: date) -> l
             "id": f"{venue_id}--{slug(s['title'])}",
             "venue": venue_id,
             "artists": "",
-            **{k: v for k, v in prev.items() if k in ("note", "start_label", "end_label")},
+            **{k: v for k, v in prev.items() if k in ("note", "start_label", "end_label", "image", "image_for", "image_checked")},
             **s,
             "mediums": s.get("mediums") or prev.get("mediums") or [],
             "source": "auto",
@@ -204,6 +269,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fetch", action="store_true", help="skip reading venue pages")
     ap.add_argument("--only", nargs="*", help="venue ids to refresh")
+    ap.add_argument("--no-images", action="store_true", help="skip looking up preview images")
     args = ap.parse_args()
 
     now = datetime.now(TZ)
@@ -235,6 +301,8 @@ def main() -> int:
 
     state, dropped = prune(state, today)
     print(f"Dropped {dropped} closed or stale shows; {len(state)} remain.")
+    if not args.no_fetch and not args.no_images:
+        print(f"Preview images: {fill_images(state, today)} new or changed.")
     ids = {v["id"] for v in venues}
     state = [e for e in state if e["venue"] in ids]
     state.sort(key=lambda e: (e["venue"], e.get("end") or "9999", e["title"]))
