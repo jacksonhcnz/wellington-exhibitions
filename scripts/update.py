@@ -159,7 +159,7 @@ def extract(client, venue: dict, text: str, today: date) -> list[dict]:
 # ---------------------------------------------------------------- images
 
 IMAGE_DAYS = 14
-SKIP_IMG = re.compile(r"(logo|icon|favicon|sprite|placeholder|avatar|badge|button|spacer|pixel|\.svg)(\b|_|-|\.|$)", re.I)
+SKIP_IMG = re.compile(r"(logo|icon|favicon|sprite|placeholder|avatar|badge|button|cart|spacer|pixel|\.gif|\.svg)(\b|_|-|\.|$)", re.I)
 
 
 def find_image(url: str) -> str | None:
