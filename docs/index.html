@@ -22,7 +22,7 @@
    PICTURE the listings themselves, each with the show's own image
    COLOUR harbour blue #0e2a47 cover, white pages, ink #121417, signal vermilion #ff5a36 for closing soon, one colour dot per venue type
    TYPE Archivo condensed 800 for titles and dates, Archivo 400 for text
-   LAYOUT one quiet title line with the updated date; filters; the list with hanging close dates and thumbnails. Phone: stacked */
+   LAYOUT one quiet title line with the updated date; filters; a grid of cards, picture full width over date, title and venue. Phone: one column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#121417,#eef1f4);--mute:light-dark(#5b6470,#9aa5b1);--line:light-dark(#e3e6ea,#262b31);--card:light-dark(#f5f7f9,#161a1f);--cover:#0e2a47;--coverInk:#ffffff;--coverMute:#a9c0d6;--hot:#ff5a36;--hotInk:light-dark(#c2300f,#ff8a6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -56,14 +56,16 @@ input[type=search]{flex:1 1 220px}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .count{font-size:14px;color:var(--mute);margin-left:auto}
 .reset{appearance:none;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
-.list{list-style:none;margin:0;padding:0}
-.item{display:grid;grid-template-columns:9.5em 168px minmax(0,1fr) minmax(0,15em);grid-template-areas:"when thumb what where";gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
-.when{grid-area:when}.what{grid-area:what}.where{grid-area:where}
-.thumb{grid-area:thumb;display:block;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,var(--card));position:relative;align-self:start}
+.list{list-style:none;margin:0;padding:24px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 28px}
+.item{display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.empty{grid-column:1/-1}
+.thumb{display:block;width:100%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,var(--card));position:relative;margin-bottom:4px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;font-stretch:75%;font-weight:800;font-size:30px;line-height:1;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;font-stretch:75%;font-weight:800;font-size:44px;line-height:1;padding:16px;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .thumb img+.ph{display:none}
-.when b{display:block;font-stretch:75%;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.01em}
+.when b{display:inline;font-stretch:75%;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.01em;margin-right:8px}
+.when br{display:none}
+.when span+span::before{content:" · "}
 .when span{font-size:13px;color:var(--mute)}
 .when .hot{color:var(--hotInk);font-weight:600}
 .what h2{font-size:20px;line-height:1.25;margin:0;font-weight:700}
@@ -78,8 +80,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .empty{padding:48px 0;color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer p{margin:0 0 8px;max-width:75ch}
-@media(max-width:860px){.item{grid-template-columns:7.5em 120px minmax(0,1fr);grid-template-areas:"when thumb what" "when thumb where"}}
-@media(max-width:600px){.item{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"when when" "thumb what" "thumb where";gap:4px 14px}.thumb .ph{font-size:22px;padding:8px}.what h2{font-size:18px}.when b{font-size:22px;display:inline;margin-right:8px}.count{margin-left:0;width:100%}.types-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.types-scroll .chip{flex:none}}
+@media(max-width:600px){.count{margin-left:0;width:100%}.types-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.types-scroll .chip{flex:none}}
 </style>
 </head>
 <body>
@@ -165,7 +166,7 @@ function whenBlock(e, st){
  if (en !== null) {
   const d = en - TODAY;
   const left = d === 0 ? "Last day today" : d === 1 ? "Closes tomorrow" : (e.end_label ? "Closes " + esc(e.end_label) : plural(d,"day") + " left");
-  return `<b>${esc(fmt(e.end, e.end_label))}</b><span class="${st === "closing" ? "hot" : ""}">${left}</span>${e.start ? `<span><br>from ${esc(fmt(e.start, e.start_label))}</span>` : ""}`;
+  return `<b>${esc(fmt(e.end, e.end_label))}</b><span class="${st === "closing" ? "hot" : ""}">${left}</span>${e.start ? `<span>from ${esc(fmt(e.start, e.start_label))}</span>` : ""}`;
  }
  return `<b>On now</b><span>${e.start ? "from " + esc(fmt(e.start)) + ", " : ""}closing date not published</span>`;
 }
@@ -216,8 +217,8 @@ function renderList(all){
  $("list").innerHTML = rows.map(e => {
   const v = VENUES[e.venue], st = statusOf(e);
   return `<li class="item" id="${esc(e.id)}">
-   <div class="when">${whenBlock(e, st)}</div>
    <a class="thumb" href="${esc(e.url)}" rel="noopener" tabindex="-1" aria-hidden="true" style="--c:${TYPE_COLOURS[v.type]||"#888"}">${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}<span class="ph">${esc(initials(v.name))}</span></a>
+   <div class="when">${whenBlock(e, st)}</div>
    <div class="what"><h2><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h2>${e.artists ? `<p>${esc(e.artists)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}${e.mediums && e.mediums.length ? `<div class="meds">${e.mediums.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}</div>
    <div class="where"><strong><a href="${esc(v.url)}" rel="noopener">${esc(v.name)}</a></strong>${esc(v.address)}, ${esc(v.area)}<br><span class="tag" style="--c:${TYPE_COLOURS[v.type]||"#888"}"><span class="dot"></span>${esc(v.type)}</span><br><a class="src" href="${esc(e.url)}" rel="noopener">Source: ${esc(new URL(e.url).hostname.replace(/^www\./,""))}</a></div>
   </li>`;
