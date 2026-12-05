@@ -25,7 +25,7 @@ import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -159,7 +159,7 @@ def extract(client, venue: dict, text: str, today: date) -> list[dict]:
 # ---------------------------------------------------------------- images
 
 IMAGE_DAYS = 14
-SKIP_IMG = re.compile(r"(logo|icon|favicon|sprite|placeholder|avatar|badge|\.svg)(\b|_|-|\.|$)", re.I)
+SKIP_IMG = re.compile(r"(logo|icon|favicon|sprite|placeholder|avatar|badge|button|spacer|pixel|\.svg)(\b|_|-|\.|$)", re.I)
 
 
 def find_image(url: str) -> str | None:
@@ -189,8 +189,10 @@ def find_image(url: str) -> str | None:
             found.append(src)
     for cand in found:
         full = urljoin(r.url, cand.strip())
-        if full.startswith("http") and not SKIP_IMG.search(full.split("?")[0]):
-            return full
+        path = urlparse(full).path
+        if not full.startswith("http") or path in ("", "/") or path.endswith("/") or SKIP_IMG.search(path):
+            continue
+        return "https://" + full[len("http://"):] if full.startswith("http://") else full
     return None
 
 
@@ -218,6 +220,14 @@ def fill_images(state: list[dict], today: date) -> int:
             e.pop("image", None)
         e["image_for"] = url
         e["image_checked"] = today.isoformat()
+    # The same picture on several different show pages of one venue is a site-wide default, not the show's.
+    seen: dict[tuple[str, str], set[str]] = {}
+    for e in state:
+        if e.get("image"):
+            seen.setdefault((e["venue"], e["image"]), set()).add(e["url"])
+    for e in state:
+        if e.get("image") and len(seen[(e["venue"], e["image"])]) > 1:
+            e.pop("image")
     return added
 
 

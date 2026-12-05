@@ -353,7 +353,7 @@
    "Sculpture",
    "Painting"
   ],
-  "image": "http://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6a8f58ad6f1d1d29dfd56385/1795729543831/image.jpg?format=1500w",
+  "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6a8f58ad6f1d1d29dfd56385/1795729543831/image.jpg?format=1500w",
   "image_for": "https://www.nzportraitgallery.org.nz/exhibitions/2026/terry-stringer",
   "image_checked": "2026-12-05"
  },
@@ -370,7 +370,7 @@
   "mediums": [
    "Painting"
   ],
-  "image": "http://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ad572bfeb58496547f46bf6/1795729531559/20260721_094109.jpg?format=1500w",
+  "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ad572bfeb58496547f46bf6/1795729531559/20260721_094109.jpg?format=1500w",
   "image_for": "https://www.nzportraitgallery.org.nz/exhibitions/2026/10/19/philiptrusttum",
   "image_checked": "2026-12-05"
  },
@@ -387,7 +387,7 @@
   "mediums": [
    "Printmaking"
   ],
-  "image": "http://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ae90ba6de44913798a51610/1795729507207/HERO+IMAGE_Robin+White_Self+Portrait_2025_monoprint.jpg?format=1500w",
+  "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ae90ba6de44913798a51610/1795729507207/HERO+IMAGE_Robin+White_Self+Portrait_2025_monoprint.jpg?format=1500w",
   "image_for": "https://www.nzportraitgallery.org.nz/exhibitions/2026/12/11/etching-identity-100-years-of-women-in-print",
   "image_checked": "2026-12-05"
  },
@@ -440,7 +440,7 @@
   "mediums": [
    "Photography"
   ],
-  "image": "http://static1.squarespace.com/static/59b9e33729f187bdd6bfef2d/59bb126be5dd5b3e9d75c48b/6b04e8f7e1a38f23e260114f/1795484368349/HeinzSobieki.jpg?format=1500w",
+  "image": "https://static1.squarespace.com/static/59b9e33729f187bdd6bfef2d/59bb126be5dd5b3e9d75c48b/6b04e8f7e1a38f23e260114f/1795484368349/HeinzSobieki.jpg?format=1500w",
   "image_for": "https://www.photoforum-nz.org/blog/heinz-sobiecki-66-plus-photospace-2026",
   "image_checked": "2026-12-05"
  },
@@ -569,10 +569,7 @@
   "long_term": true,
   "mediums": [
    "Jewellery & objects"
-  ],
-  "image": "https://www.thevaultnz.com/user/files/button-go.gif?t=2103311112",
-  "image_for": "https://www.thevaultnz.com/",
-  "image_checked": "2026-12-05"
+  ]
  },
  {
   "id": "thistle--after-hours-gordon-harris-staff-exhibition",
@@ -605,7 +602,7 @@
   "mediums": [
    "Photography"
   ],
-  "image": "http://static1.squarespace.com/static/69c30d5c382d6043f9dac1b4/69e082932193c00f7a8ae552/6b0ce5a92b3ce74d31a658cf/1796097004300/Barnacles+and+Muscles+copy+2_websized.jpg?format=1500w",
+  "image": "https://static1.squarespace.com/static/69c30d5c382d6043f9dac1b4/69e082932193c00f7a8ae552/6b0ce5a92b3ce74d31a658cf/1796097004300/Barnacles+and+Muscles+copy+2_websized.jpg?format=1500w",
   "image_for": "https://www.toiaro.nz/whats-on/exhibition-draft-ltyys",
   "image_checked": "2026-12-05"
  },
@@ -623,7 +620,7 @@
    "Video & digital",
    "Installation"
   ],
-  "image": "http://static1.squarespace.com/static/69c30d5c382d6043f9dac1b4/69e082932193c00f7a8ae552/6aecf890c531a47c2ee04957/1796091084263/Pipe+Dreams+by+Kedron+Parker+exhibition+hero+still+-+use+this+one.png?format=1500w",
+  "image": "https://static1.squarespace.com/static/69c30d5c382d6043f9dac1b4/69e082932193c00f7a8ae552/6aecf890c531a47c2ee04957/1796091084263/Pipe+Dreams+by+Kedron+Parker+exhibition+hero+still+-+use+this+one.png?format=1500w",
   "image_for": "https://www.toiaro.nz/whats-on/pipedreams",
   "image_checked": "2026-12-05"
  },
@@ -725,7 +722,7 @@
   "mediums": [
    "Photography"
   ],
-  "image": "http://static1.squarespace.com/static/59b9e33729f187bdd6bfef2d/59bb126be5dd5b3e9d75c48b/6861d113aadaf105dd56102a/1793585200552/1570717_xl.jpg?format=1500w",
+  "image": "https://static1.squarespace.com/static/59b9e33729f187bdd6bfef2d/59bb126be5dd5b3e9d75c48b/6861d113aadaf105dd56102a/1793585200552/1570717_xl.jpg?format=1500w",
   "image_for": "https://www.photoforum-nz.org/blog/yuki-kihara-victories-webbs-wellington",
   "image_checked": "2026-12-05"
  },
@@ -780,9 +777,6 @@
    "Mixed media",
    "Sculpture",
    "Installation"
-  ],
-  "image": "https://williamaustin.gallery/",
-  "image_for": "https://williamaustin.gallery/exhibitions/marc-koorey-repulsion/",
-  "image_checked": "2026-12-05"
+  ]
  }
 ]
