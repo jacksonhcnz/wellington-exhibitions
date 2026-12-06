@@ -323,24 +323,6 @@
   "image_checked": "2026-12-05"
  },
  {
-  "id": "nzpg--terry-stringer-lois-white-a-portrait",
-  "venue": "nzpg",
-  "title": "Terry Stringer & Lois White: A Portrait",
-  "artists": "Terry Stringer, Lois White",
-  "start": "2026-09-11",
-  "end": "2026-12-06",
-  "url": "https://www.nzportraitgallery.org.nz/exhibitions/2026/terry-stringer",
-  "source": "manual",
-  "last_seen": "2026-12-05",
-  "mediums": [
-   "Sculpture",
-   "Painting"
-  ],
-  "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6a8f58ad6f1d1d29dfd56385/1795729543831/image.jpg?format=1500w",
-  "image_for": "https://www.nzportraitgallery.org.nz/exhibitions/2026/terry-stringer",
-  "image_checked": "2026-12-05"
- },
- {
   "id": "nzpg--tail-of-the-comet",
   "venue": "nzpg",
   "title": "Tail of the Comet",
@@ -554,23 +536,6 @@
    "Jewellery & objects"
   ],
   "image_for": "https://www.thevaultnz.com/",
-  "image_checked": "2026-12-05"
- },
- {
-  "id": "thistle--after-hours-gordon-harris-staff-exhibition",
-  "venue": "thistle",
-  "title": "After Hours: Gordon Harris Staff Exhibition",
-  "artists": "Gordon Harris staff",
-  "start": "2026-12-01",
-  "end": "2026-12-06",
-  "url": "https://www.thistlehall.org.nz/staff-gordon-harris-wellington/after-hours-gordon-harris-staff-exhibition",
-  "source": "manual",
-  "last_seen": "2026-12-05",
-  "mediums": [
-   "Mixed media"
-  ],
-  "image": "https://www.thistlehall.org.nz/sites/default/files/styles/half_page/public/exhibitions/JoshHopton-Stewart_Group_Poster.jpg?itok=PfbzJfhA",
-  "image_for": "https://www.thistlehall.org.nz/staff-gordon-harris-wellington/after-hours-gordon-harris-staff-exhibition",
   "image_checked": "2026-12-05"
  },
  {
