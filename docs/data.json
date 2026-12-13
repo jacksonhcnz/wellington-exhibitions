@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12T21:21+13:00",
- "today": "2026-12-12",
+ "generated": "2026-12-13T19:33+13:00",
+ "today": "2026-12-13",
  "auto": false,
  "model": null,
  "checks": {},
@@ -628,24 +628,6 @@
    ],
    "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ae90ba6de44913798a51610/1795729507207/HERO+IMAGE_Robin+White_Self+Portrait_2025_monoprint.jpg?format=1500w",
    "image_for": "https://www.nzportraitgallery.org.nz/exhibitions/2026/12/11/etching-identity-100-years-of-women-in-print",
-   "image_checked": "2026-12-05"
-  },
-  {
-   "id": "page--sub-specie-aeternitatis",
-   "venue": "page",
-   "title": "Sub Specie Aeternitatis",
-   "artists": "Gavin Chai",
-   "start": "2026-11-19",
-   "end": "2026-12-12",
-   "url": "https://www.pagegalleries.co.nz/exhibitions/227-gavin-chai-sub-specie-aeternitatis/overview/",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Painting",
-    "Ceramics"
-   ],
-   "image": "https://static-assets.artlogic.net/w_1200,h_630,c_fill,f_auto,fl_lossy,q_auto/ws-pageblackiegallery/usr/images/exhibitions/main_image_override/227/page_gavin_chai-4.jpg",
-   "image_for": "https://www.pagegalleries.co.nz/exhibitions/227-gavin-chai-sub-specie-aeternitatis/overview/",
    "image_checked": "2026-12-05"
   },
   {
