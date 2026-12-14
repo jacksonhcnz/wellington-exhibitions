@@ -215,24 +215,6 @@
   "image_checked": "2026-12-05"
  },
  {
-  "id": "inverlochy--2026-ias-annual-exhibition",
-  "venue": "inverlochy",
-  "title": "2026 IAS Annual Exhibition",
-  "artists": "Inverlochy Art School students and tutors",
-  "start": "2026-12-05",
-  "end": "2026-12-13",
-  "url": "https://www.inverlochy.org.nz/Exhibitions/Current-Archive/2026-ias-annual-exhibition-1",
-  "source": "manual",
-  "last_seen": "2026-12-05",
-  "note": "Open daily 10am to 2pm.",
-  "mediums": [
-   "Mixed media"
-  ],
-  "image": "https://www.inverlochy.org.nz/Portals/39/EasyDNNnews/2717/Posters-11.jpg",
-  "image_for": "https://www.inverlochy.org.nz/Exhibitions/Current-Archive/2026-ias-annual-exhibition-1",
-  "image_checked": "2026-12-05"
- },
- {
   "id": "james-blackie--quicksilver",
   "venue": "james-blackie",
   "title": "Quicksilver",
@@ -286,23 +268,6 @@
   ],
   "image": "https://kuragallery.co.nz/images/homepage2018-01s12.jpg",
   "image_for": "https://www.kuragallery.co.nz/",
-  "image_checked": "2026-12-05"
- },
- {
-  "id": "mcleavey--time-chime",
-  "venue": "mcleavey",
-  "title": "Time chime",
-  "artists": "Nicola Farquhar",
-  "start": "2026-11-21",
-  "end": "2026-12-13",
-  "url": "https://mcleaveygallery.com/",
-  "source": "manual",
-  "last_seen": "2026-12-05",
-  "mediums": [
-   "Painting"
-  ],
-  "image": "https://mcleaveygallery.com/assets/exhibitions/thumbnails/McLeavey-Gallery-Nicola-Farquhar-Time-chime_2026-Anastasiya-Stetsenko_ST409757_Low-Res__FillWzE2MDAsOTYwXQ.jpg",
-  "image_for": "https://mcleaveygallery.com/",
   "image_checked": "2026-12-05"
  },
  {
