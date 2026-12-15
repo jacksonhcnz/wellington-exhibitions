@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T19:38+13:00",
- "today": "2026-12-14",
+ "generated": "2026-12-16T01:56+13:00",
+ "today": "2026-12-16",
  "auto": false,
  "model": null,
  "checks": {},
@@ -757,24 +757,6 @@
     "Jewellery & objects"
    ],
    "image_for": "https://www.thevaultnz.com/",
-   "image_checked": "2026-12-05"
-  },
-  {
-   "id": "toi-aro--photography-showing",
-   "venue": "toi-aro",
-   "title": "Photography showing",
-   "artists": "Joanne Marshall",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "url": "https://www.toiaro.nz/whats-on/exhibition-draft-ltyys",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "note": "One evening only, 3:30 to 7:30pm.",
-   "mediums": [
-    "Photography"
-   ],
-   "image": "https://static1.squarespace.com/static/69c30d5c382d6043f9dac1b4/69e082932193c00f7a8ae552/6b0ce5a92b3ce74d31a658cf/1796097004300/Barnacles+and+Muscles+copy+2_websized.jpg?format=1500w",
-   "image_for": "https://www.toiaro.nz/whats-on/exhibition-draft-ltyys",
    "image_checked": "2026-12-05"
   },
   {
