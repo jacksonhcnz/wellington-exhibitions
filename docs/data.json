@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19T09:42+13:00",
- "today": "2026-12-19",
+ "generated": "2026-12-20T08:55+13:00",
+ "today": "2026-12-20",
  "auto": false,
  "model": null,
  "checks": {},
@@ -314,41 +314,6 @@
    "image_checked": "2026-12-19"
   },
   {
-   "id": "bowen--news-from-the-intertropical-convergence-zone",
-   "venue": "bowen",
-   "title": "News from the Intertropical Convergence Zone",
-   "artists": "Gregory O'Brien, with etchings made with John Puhiatau Pule",
-   "start": "2026-12-01",
-   "end": "2026-12-19",
-   "url": "https://bowengalleries.nz/gregory-obrien-news-from-the-intertropical-convergence-zone/",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Painting",
-    "Printmaking"
-   ],
-   "image": "https://bowengalleries.nz/wp-content/uploads/2026/12/MJ9992-WEB.jpg",
-   "image_for": "https://bowengalleries.nz/gregory-obrien-news-from-the-intertropical-convergence-zone/",
-   "image_checked": "2026-12-19"
-  },
-  {
-   "id": "bowen--shelter",
-   "venue": "bowen",
-   "title": "Shelter",
-   "artists": "Nicholas Burry",
-   "start": "2026-12-01",
-   "end": "2026-12-19",
-   "url": "https://bowengalleries.nz/shelter-nicholas-burry/",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Painting"
-   ],
-   "image": "https://bowengalleries.nz/wp-content/uploads/2026/12/MK1045-WEB.jpg",
-   "image_for": "https://bowengalleries.nz/shelter-nicholas-burry/",
-   "image_checked": "2026-12-19"
-  },
-  {
    "id": "city-gallery--cornelia-parker",
    "venue": "city-gallery",
    "title": "Cornelia Parker",
@@ -438,23 +403,6 @@
    "image_checked": "2026-12-19"
   },
   {
-   "id": "enjoy--unseen-unheard-unarchived",
-   "venue": "enjoy",
-   "title": "Unseen. Unheard. Unarchived.",
-   "artists": "Other Cinemas and friends, curated by Hana Pera Aoake",
-   "start": "2026-11-07",
-   "end": "2026-12-19",
-   "url": "https://enjoy.org.nz/unseen-unheard-unarchived",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Video & digital"
-   ],
-   "image": "https://enjoy.org.nz/media/cache/0f/c9/0fc9cedbb527d41528201a667b0c6728.jpg",
-   "image_for": "https://enjoy.org.nz/unseen-unheard-unarchived",
-   "image_checked": "2026-12-19"
-  },
-  {
    "id": "expressions--four-on-the-floor-taking-a-line-for-a-walk",
    "venue": "expressions",
    "title": "Four on the Floor: Taking a line for a walk",
@@ -504,23 +452,6 @@
    ],
    "image": "https://static-assets.artlogic.net/w_1200,h_630,c_fill,f_auto,fl_lossy,q_auto/artlogicstorage/jamesblackie/images/view/aa93a45fed87f0a77e07ace569d68642p/jamesblackie-andrew-beck-quicksilver-2026.png",
    "image_for": "https://www.jamesblackie.com/exhibitions/28-andrew-beck-quicksilver/",
-   "image_checked": "2026-12-19"
-  },
-  {
-   "id": "jhana-millers--all-at-once",
-   "venue": "jhana-millers",
-   "title": "All at once",
-   "artists": "Jaime Jenkins with Séraphine Pick",
-   "start": "2026-11-26",
-   "end": "2026-12-19",
-   "url": "https://jhanamillers.com/exhibitions/all-at-once-jaime-jenkins-with-seraphine-pick/",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Painting"
-   ],
-   "image": "https://images.prismic.io/jhanamillers/bY7R7sksqrcz61PA_jhanamillersgallerywellington_jaimejenkins_seraphine_sonictapestryIV_1.jpg?auto=format%2Ccompress&rect=0%2C887%2C3076%2C2050&w=2048&h=1365&width=1200",
-   "image_for": "https://jhanamillers.com/exhibitions/all-at-once-jaime-jenkins-with-seraphine-pick/",
    "image_checked": "2026-12-19"
   },
   {
@@ -915,25 +846,6 @@
    ],
    "image": "https://www.museumswellington.org.nz/wp-content/uploads/2026/09/WM-Carmen-MW-Web-Tile-1.jpg",
    "image_for": "https://www.museumswellington.org.nz/arohanui-carmen-xx/",
-   "image_checked": "2026-12-19"
-  },
-  {
-   "id": "william-austin--repulsion",
-   "venue": "william-austin",
-   "title": "Repulsion",
-   "artists": "Marc Koorey",
-   "start": "2026-11-27",
-   "end": "2026-12-19",
-   "url": "https://williamaustin.gallery/exhibitions/marc-koorey-repulsion/",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Mixed media",
-    "Sculpture",
-    "Installation"
-   ],
-   "image": "https://ik.imagekit.io/7i4mfuqa7z9/envy/tr:w-2000,q-100,f-auto,c-maintain_ratio,pr-true/images/hw879fx5/production/1472beba43a5fbbf8169bea535eb52bf93b3e04d-2048x1365.jpg",
-   "image_for": "https://williamaustin.gallery/exhibitions/marc-koorey-repulsion/",
    "image_checked": "2026-12-19"
   }
  ]
