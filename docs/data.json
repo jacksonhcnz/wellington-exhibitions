@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T10:37+13:00",
- "today": "2026-12-23",
+ "generated": "2026-12-24T10:26+13:00",
+ "today": "2026-12-24",
  "auto": false,
  "model": null,
  "checks": {},
@@ -473,23 +473,6 @@
    ],
    "image": "https://kuragallery.co.nz/images/homepage2018-01s12.jpg",
    "image_for": "https://www.kuragallery.co.nz/",
-   "image_checked": "2026-12-19"
-  },
-  {
-   "id": "mcleavey--recent-works-on-paper",
-   "venue": "mcleavey",
-   "title": "Recent works on paper",
-   "artists": "Christina Pataialii",
-   "start": "2026-12-16",
-   "end": "2026-12-23",
-   "url": "https://mcleaveygallery.com/upcoming-exhibitions/",
-   "source": "manual",
-   "last_seen": "2026-12-05",
-   "mediums": [
-    "Drawing",
-    "Painting"
-   ],
-   "image_for": "https://mcleaveygallery.com/upcoming-exhibitions/",
    "image_checked": "2026-12-19"
   },
   {
