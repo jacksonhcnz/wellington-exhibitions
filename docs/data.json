@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T11:02+13:00",
- "today": "2027-01-01",
+ "generated": "2027-01-02T11:24+13:00",
+ "today": "2027-01-02",
  "auto": false,
  "model": null,
  "checks": {},
@@ -291,7 +291,7 @@
    ],
    "image": "https://cdn.sanity.io/images/h84sqrxf/production/28689c21c85244310c856d50cdc1f1f75a457f84-7728x5152.jpg",
    "image_for": "https://www.adamartgallery.nz/exhibitions/current/ha-ha-ha",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "black-coffee--933",
@@ -311,7 +311,7 @@
    ],
    "image": "https://images.squarespace-cdn.com/content/v1/5624931ce4b0a1b15ad73b65/8418ee27-7518-4d31-8c77-a93657ebd135/Cat+and+Nel+Poster+image+.png",
    "image_for": "https://www.blackcoffeenewtown.com/exhibitions/933-by-cat-park-and-orphic-agate2026",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "city-gallery--cornelia-parker",
@@ -331,7 +331,7 @@
    ],
    "image": "https://cdn.citygallery.org.nz/citygallerywp/wp-content/uploads/2025/11/Cornelia_Parker_People-40-4.jpg",
    "image_for": "https://citygallery.org.nz/exhibition/cornelia-parker/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "city-gallery--the-craft-his-hers",
@@ -348,7 +348,7 @@
    ],
    "image": "https://cdn.citygallery.org.nz/citygallerywp/wp-content/uploads/2026/10/The-Craft-his-promo-image-paired.png",
    "image_for": "https://citygallery.org.nz/exhibition/matt-tini-the-craft-his-hers/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "city-gallery--unsettling-nairn-street",
@@ -367,7 +367,7 @@
    ],
    "image": "https://cdn.citygallery.org.nz/citygallerywp/wp-content/uploads/2026/07/3_Unsettling-Nairn-Street_130.jpg",
    "image_for": "https://citygallery.org.nz/exhibition/unsettling-nairn-street/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "dowse--where-u-from",
@@ -384,7 +384,7 @@
     "Textiles"
    ],
    "image_for": "https://dowse.org.nz/exhibitions-and-events/exhibitions/current",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "dowse--pobblebonk",
@@ -400,7 +400,7 @@
     "Painting"
    ],
    "image_for": "https://dowse.org.nz/exhibitions-and-events/exhibitions/2026/kushana-bush-pobblebonk",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "expressions--four-on-the-floor-taking-a-line-for-a-walk",
@@ -416,7 +416,7 @@
     "Mixed media"
    ],
    "image_for": "https://www.expressions.org.nz/exhibitions/current-exhibitions/four-on-the-floor-taking-a-line-for-a-walk",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "hamish-mckay--the-other-other-yesterday",
@@ -434,7 +434,7 @@
    ],
    "image": "https://content.hamishmckay.co.nz/wp-content/uploads/2026/12/HMG_Robin_Neate-4.jpeg",
    "image_for": "https://hamishmckay.co.nz/exhibitions/robin-neate-the-other-other-yesterday",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "james-blackie--quicksilver",
@@ -452,7 +452,7 @@
    ],
    "image": "https://static-assets.artlogic.net/w_1200,h_630,c_fill,f_auto,fl_lossy,q_auto/artlogicstorage/jamesblackie/images/view/aa93a45fed87f0a77e07ace569d68642p/jamesblackie-andrew-beck-quicksilver-2026.png",
    "image_for": "https://www.jamesblackie.com/exhibitions/28-andrew-beck-quicksilver/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "kura--m-ori-and-new-zealand-art-design-and-gifts",
@@ -473,7 +473,7 @@
    ],
    "image": "https://kuragallery.co.nz/images/homepage2018-01s12.jpg",
    "image_for": "https://www.kuragallery.co.nz/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "nzpg--tail-of-the-comet",
@@ -490,7 +490,7 @@
    ],
    "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ad572bfeb58496547f46bf6/1795729531559/20260721_094109.jpg?format=1500w",
    "image_for": "https://www.nzportraitgallery.org.nz/exhibitions/2026/10/19/philiptrusttum",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "nzpg--etching-identity-100-years-of-women-in-print",
@@ -505,9 +505,9 @@
    "mediums": [
     "Printmaking"
    ],
-   "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ae90ba6de44913798a51610/1796802790141/HERO+IMAGE_Robin+White_Self+Portrait_2025_monoprint.jpg?format=1500w",
+   "image": "https://static1.squarespace.com/static/5c10224dd274cb06e78da57c/5c10297570a6ada166c259c2/6ae90ba6de44913798a51610/1798076258611/HERO+IMAGE_Robin+White_Self+Portrait_2025_monoprint.jpg?format=1500w",
    "image_for": "https://www.nzportraitgallery.org.nz/exhibitions/2026/12/11/etching-identity-100-years-of-women-in-print",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "pataka--h-itautu-uga-to-go-between-rotuma-contemporary",
@@ -524,7 +524,7 @@
    ],
    "image": "https://storage.googleapis.com/pcc-wagtail-media/images/Close-ups_HAUTAUTUGA-TRIPTYCH.2e16d0ba.fill-690x704.png",
    "image_for": "https://pataka.org.nz/whats-on/exhibitions/haitautuuga/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "photospace--66",
@@ -542,7 +542,7 @@
    ],
    "image": "https://static1.squarespace.com/static/59b9e33729f187bdd6bfef2d/59bb126be5dd5b3e9d75c48b/6b04e8f7e1a38f23e260114f/1795484368349/HeinzSobieki.jpg?format=1500w",
    "image_for": "https://www.photoforum-nz.org/blog/heinz-sobiecki-66-plus-photospace-2026",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "takina-store--t-kina-artist-store",
@@ -561,7 +561,7 @@
     "Printmaking"
    ],
    "image_for": "https://www.takina.co.nz/visit/artist-store",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "te-papa--slow-burn-women-and-photography",
@@ -579,7 +579,7 @@
    ],
    "image": "https://tepapa.govt.nz/assets/76067/1763332851-ma_i931350.jpeg",
    "image_for": "https://www.tepapa.govt.nz/visit/exhibition/slow-burn-women-and-photography",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "te-papa--tatau-tatau-m-ori-women-s-welfare-league",
@@ -596,7 +596,7 @@
    ],
    "image": "https://tepapa.govt.nz/assets/76067/1789099033-mwwl-tile.jpg",
    "image_for": "https://www.tepapa.govt.nz/visit/exhibitions/tatau-tatau-maori-womens-welfare-league",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "te-papa--game-worlds-whakaaturanga-pureiapo",
@@ -613,7 +613,7 @@
    ],
    "image": "https://tepapa.govt.nz/assets/76067/1788840744-gw-tile.webp",
    "image_for": "https://www.tepapa.govt.nz/visit/exhibitions/game-worlds",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "te-papa--he-toi-whakairo-the-art-of-m-ori-carving",
@@ -633,7 +633,7 @@
    ],
    "image": "https://tepapa.govt.nz/assets/76067/1779162849-he-toi-whakairo-tile.jpg",
    "image_for": "https://www.tepapa.govt.nz/visit/exhibitions/he-toi-whakairo",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "te-papa--toi-art",
@@ -654,7 +654,7 @@
    ],
    "image": "https://tepapa.govt.nz/assets/76067/1753853477-tile-toi-art-2025-022.jpg",
    "image_for": "https://www.tepapa.govt.nz/visit/exhibitions/toi-art",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "the-vault--artist-and-artisan-design-store",
@@ -671,7 +671,7 @@
     "Jewellery & objects"
    ],
    "image_for": "https://www.thevaultnz.com/",
-   "image_checked": "2026-12-19",
+   "image_checked": "2027-01-02",
    "image": "https://www.thevaultnz.com/user/files/Homepage banner 1800x700px.jpg?t=2610301611"
   },
   {
@@ -690,7 +690,7 @@
    ],
    "image": "https://static1.squarespace.com/static/69c30d5c382d6043f9dac1b4/69e082932193c00f7a8ae552/6aecf890c531a47c2ee04957/1796091084263/Pipe+Dreams+by+Kedron+Parker+exhibition+hero+still+-+use+this+one.png?format=1500w",
    "image_for": "https://www.toiaro.nz/whats-on/pipedreams",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "toi-mahara--the-expatriates",
@@ -708,7 +708,7 @@
    ],
    "image": "https://toimahara.nz/wp-content/uploads/2025/12/peter-campbell-cautious-sunbathing-2025-1-8-2048q60.jpg",
    "image_for": "https://toimahara.nz/exhibitions/the-expatriates/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "toi-mahara--he-aho-whakapapa-between-presence-and-absence",
@@ -726,7 +726,7 @@
    ],
    "image": "https://toimahara.nz/wp-content/uploads/2026/11/IMG_3704.jpeg",
    "image_for": "https://toimahara.nz/exhibitions/he-aho-whakapapa-between-presence-and-absence/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "toi-mahara--a-brush-with-life",
@@ -743,7 +743,7 @@
    ],
    "image": "https://toimahara.nz/wp-content/uploads/2026/11/Taffy-Parry-e1793839908946.jpeg",
    "image_for": "https://toimahara.nz/exhibitions/a-brush-with-life/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "toi-mahara--toi-mahara-young-artists-exhibition",
@@ -760,7 +760,7 @@
    ],
    "image": "https://toimahara.nz/wp-content/uploads/2026/04/TMYA_2026_banner_TM.jpg",
    "image_for": "https://toimahara.nz/exhibitions/toi-mahara-young-artists-exhibition-2026/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "toi-mahara--echoes-of-place",
@@ -775,7 +775,7 @@
    "mediums": [],
    "image": "https://toimahara.nz/wp-content/uploads/2026/11/School-holiday-schools-promo-Toi-MAHARA-—-28-Sep-4-Oct-2026-Banner-Landscape.jpg",
    "image_for": "https://toimahara.nz/exhibitions/echoes-of-place/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "webbs--victories",
@@ -792,7 +792,7 @@
    ],
    "image": "https://static1.squarespace.com/static/59b9e33729f187bdd6bfef2d/59bb126be5dd5b3e9d75c48b/6861d113aadaf105dd56102a/1793585200552/1570717_xl.jpg?format=1500w",
    "image_for": "https://www.photoforum-nz.org/blog/yuki-kihara-victories-webbs-wellington",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "welly-collective--local-makers-market-store",
@@ -811,7 +811,7 @@
    ],
    "image": "https://www.wellycollective.co.nz/webimages/129976/images-320x320/602476/allis-woderland-earrings.jpg",
    "image_for": "https://www.wellycollective.co.nz/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   },
   {
    "id": "wgtn-museum--arohanui-carmen-xx",
@@ -829,7 +829,7 @@
    ],
    "image": "https://www.museumswellington.org.nz/wp-content/uploads/2026/09/WM-Carmen-MW-Web-Tile-1.jpg",
    "image_for": "https://www.museumswellington.org.nz/arohanui-carmen-xx/",
-   "image_checked": "2026-12-19"
+   "image_checked": "2027-01-02"
   }
  ]
 }
